@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "sankranti_rich_01",
+      "category": "FESTIVALS",
+      "title_te": "సంక్రాంతి & బతుకమ్మ",
+      "overlay_text": "పండుగ\nశుభాకాంక్షలు",
+      "share_message": "మీకు మరియు మీ కుటుంబ సభ్యులకు భోగి, మకర సంక్రాంతి, కనుమ శుభాకాంక్షలు!",
+      "bg_url": "https://jsdelivr.net",
+      "is_text_only": false
+    },
+    {
+      "id": "ugadi_rich_01",
+      "category": "FESTIVALS",
+      "title_te": "ఉగాది శుభాకాంక్షలు",
+      "overlay_text": "శ్రీ నూతన సంవత్సర\nఉగాది శుభాకాంక్షలు",
+      "share_message": "షడ్రుచుల సమ్మేళనంతో ప్రారంభమయ్యే ఈ కొత్త సంవత్సరం మీకు సకల విజయాలను అందించాలి!",
+      "bg_url": "https://jsdelivr.net",
+      "is_text_only": false
+    },
+    {
+      "id": "daily_shubodayam_01",
+      "category": "DAILY_BLESSINGS",
+      "title_te": "రోజువారీ శుభోదయం",
+      "overlay_text": "శుభోదయం\nఆ భగవంతుని ఆశీస్సులు ఎల్లప్పుడూ ఉండాలి",
+      "share_message": "శుభోదయం! ఆ భగవంతుని కృపాకటాక్షాలతో ఈ రోజు మీకు అంతా మంచే జరగాలి.",
+      "bg_url": "https://jsdelivr.net",
+      "is_text_only": false
+    },
+    {
+      "id": "inspirational_01",
+      "category": "INSPIRATIONAL",
+      "title_te": "స్ఫూర్తిదాయక సూక్తి",
+      "overlay_text": "కలలు కనడం తప్పు కాదు,\nవాటిని నిజం చేసుకోవడానికి కష్టపడకపోవడమే తప్పు.",
+      "share_message": "కలలు కనడం తప్పు కాదు, వాటిని నిజం చేసుకోవడానికి కష్టపడకపోవడమే తప్పు.",
+      "bg_url": null,
+      "is_text_only": true
+    },
+    {
+      "id": "joke_01",
+      "category": "JOKES",
+      "title_te": "తెలుగు జోక్",
+      "overlay_text": "టీచర్: నువ్వు పెద్దయ్యాక ఏం అవుతావు?\nరాజు: పెళ్లి కొడుకు అవుతాను సార్!",
+      "share_message": "టీచర్: నువ్వు పెద్దయ్యాక ఏం అవుతావు? రాజు: పెళ్లి కొడుకు అవుతాను సార్!",
+      "bg_url": null,
+      "is_text_only": true
+    }
+  ]
+}
