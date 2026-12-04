@@ -1,0 +1,41 @@
+{
+  "categories": ["All", "Morning", "Night", "Inspirational", "Festival"],
+  "greetings": [
+    {
+      "id": "g_101",
+      "category": "Night",
+      "slot": "night",
+      "scheduled_date": "2026-12-04",
+      "title": "Good Night 🌙",
+      "quote": "Rest well tonight and wake up stronger tomorrow.",
+      "image_url": "https://jsdelivr.net"
+    },
+    {
+      "id": "g_102",
+      "category": "Morning",
+      "slot": "morning",
+      "scheduled_date": "2026-12-05",
+      "title": "Good Morning! ☀️",
+      "quote": "Every sunrise is a new chance to shine. Have a blessed day!",
+      "image_url": "https://jsdelivr.net"
+    },
+    {
+      "id": "g_103",
+      "category": "Inspirational",
+      "slot": "afternoon",
+      "scheduled_date": "2026-12-05",
+      "title": "Afternoon Boost 💡",
+      "quote": "Small steps every day lead to massive results.",
+      "image_url": "https://jsdelivr.net"
+    },
+    {
+      "id": "g_104",
+      "category": "Festival",
+      "slot": "morning",
+      "scheduled_date": "2026-12-25",
+      "title": "Happy Festival! ✨",
+      "quote": "Wishing you and your family joy, peace, and prosperity.",
+      "image_url": "https://jsdelivr.net"
+    }
+  ]
+}
