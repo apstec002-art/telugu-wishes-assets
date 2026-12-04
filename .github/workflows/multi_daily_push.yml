@@ -1,0 +1,72 @@
+name: Multi-Slot Daily Greetings Push
+
+on:
+  schedule:
+    - cron: '0 2 * * *'    # 07:30 AM IST (Morning)
+    - cron: '0 8 * * *'    # 01:30 PM IST (Afternoon)
+    - cron: '30 15 * * *'  # 09:00 PM IST (Night)
+  workflow_dispatch:       # Manual Run button for testing & festivals
+
+jobs:
+  send-slot-notification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Firebase Admin SDK
+        run: pip install firebase-admin
+
+      - name: Send Scheduled Greeting Push
+        env:
+          FIREBASE_CREDS: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          python -c "
+          import os, json, datetime, firebase_admin
+          from firebase_admin import credentials, messaging
+
+          ist_now = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+          today_str = ist_now.strftime('%Y-%m-%d')
+          hour = ist_now.hour
+
+          if hour < 11:
+              current_slot = 'morning'
+          elif hour < 17:
+              current_slot = 'afternoon'
+          else:
+              current_slot = 'night'
+
+          with open('greetings_feed.json') as f:
+              feed = json.load(f)
+
+          match = next(
+              (item for item in feed['greetings']
+               if item.get('scheduled_date') == today_str and item.get('slot') == current_slot),
+              None
+          )
+
+          if not match:
+              print(f'No greeting scheduled for {today_str} ({current_slot}).')
+              exit(0)
+
+          cred = credentials.Certificate(json.loads(os.environ['FIREBASE_CREDS']))
+          firebase_admin.initialize_app(cred)
+
+          message = messaging.Message(
+              data={
+                  'id': match['id'],
+                  'title': match['title'],
+                  'body': match['quote'],
+                  'image_url': match['image_url'],
+                  'category': match['category'],
+                  'slot': current_slot
+              },
+              topic='daily_greetings',
+              android=messaging.AndroidConfig(priority='high')
+          )
+          print('Sent:', messaging.send(message))
+          "
