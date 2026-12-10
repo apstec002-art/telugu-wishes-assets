@@ -1,0 +1,5 @@
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.webp
+  Cache-Control: public, max-age=2592000, immutable
