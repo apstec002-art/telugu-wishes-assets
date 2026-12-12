@@ -1,7 +1,10 @@
 {
   "name": "telugu-wishes-assets",
+  "main": "worker.js",
   "compatibility_date": "2025-12-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   }
 }
+
