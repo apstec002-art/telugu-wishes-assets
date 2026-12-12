@@ -1,7 +1,6 @@
-jsonc
 {
   "name": "telugu-wishes-assets",
-  "compatibility_date": "2026-12-11",
+  "compatibility_date": "2025-12-01",
   "assets": {
     "directory": "."
   }
