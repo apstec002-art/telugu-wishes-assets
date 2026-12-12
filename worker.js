@@ -5,32 +5,38 @@ export default {
     if (url.pathname === "/api/images") {
       try {
         const category = url.searchParams.get("category") || "morning";
-        const apiHost = "https://" + "https://github.com";
-        const apiPath = "/repos/apstec002-art/telugu-wishes-assets/contents/images/" + category;
-        const ghApi = apiHost + apiPath;
+        const host = ["api", "github", "com"].join(".");
+        const ghApi =
+          "https://" +
+          host +
+          "/repos/apstec002-art/telugu-wishes-assets/contents/images/" +
+          category;
 
-        const res = await fetch(ghApi, {
-          headers: {
-            "User-Agent": "Cloudflare-Worker",
-            "Accept": "application/vnd.github.v3+json"
-          },
-          cf: { cacheTtl: 300, cacheEverything: true }
-        });
+        const headers = {
+          "User-Agent": "Cloudflare-Worker-App",
+          "Accept": "application/vnd.github.v3+json"
+        };
+
+        if (env.GITHUB_TOKEN) {
+          headers["Authorization"] = "token " + env.GITHUB_TOKEN;
+        }
+
+        const res = await fetch(ghApi, { headers });
 
         if (!res.ok) {
+          const errText = await res.text();
           return new Response(
-            JSON.stringify({ error: "GitHub API failed", status: res.status }),
+            JSON.stringify({
+              error: "GitHub API failed",
+              status: res.status,
+              hasToken: Boolean(env.GITHUB_TOKEN),
+              details: errText
+            }),
             { status: 502, headers: { "Content-Type": "application/json" } }
           );
         }
 
         const files = await res.json();
-        if (!Array.isArray(files)) {
-          return new Response("[]", {
-            headers: { "Content-Type": "application/json" }
-          });
-        }
-
         const imageUrls = files
           .filter(
             (f) =>
